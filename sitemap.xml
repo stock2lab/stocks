@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://stocks.bjxihi.com/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://stocks.bjxihi.com/posts/2026-12-15-premarket.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-14-premarket.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-11-premarket.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-10-premarket.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-09-premarket.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-08-premarket.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-07-premarket.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://stocks.bjxihi.com/posts/2026-12-04-premarket.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-14-postmarket.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-11-postmarket.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-10-postmarket.html</loc><lastmod>2026-12-10</lastmod></url>
@@ -22,7 +22,6 @@
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-21-review.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-14-review.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-07-review.html</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://stocks.bjxihi.com/posts/2026-11-01-review.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-13-stock.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-06-stock.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-29-stock.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -30,7 +29,6 @@
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-15-stock.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-08-stock.html</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-01-stock.html</loc><lastmod>2026-11-01</lastmod></url>
-  <url><loc>https://stocks.bjxihi.com/posts/2026-10-25-stock.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-13-preview.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-06-preview.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-29-preview.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -38,7 +36,6 @@
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-15-preview.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-08-preview.html</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-01-preview.html</loc><lastmod>2026-11-01</lastmod></url>
-  <url><loc>https://stocks.bjxihi.com/posts/2026-10-25-preview.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-15-encyclopedia-dividends-buybacks.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-08-encyclopedia-bull-bear-correction.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-08-encyclopedia-earnings-season.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -101,6 +98,8 @@
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-23-premarket.html</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-24-postmarket.html</loc><lastmod>2026-10-24</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-24-review.html</loc><lastmod>2026-10-24</lastmod></url>
+  <url><loc>https://stocks.bjxihi.com/posts/2026-10-25-preview.html</loc><lastmod>2026-10-25</lastmod></url>
+  <url><loc>https://stocks.bjxihi.com/posts/2026-10-25-stock.html</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-26-postmarket.html</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-26-premarket.html</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-27-premarket.html</loc><lastmod>2026-10-27</lastmod></url>
@@ -112,6 +111,7 @@
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-30-premarket.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-31-postmarket.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-10-31-review.html</loc><lastmod>2026-10-31</lastmod></url>
+  <url><loc>https://stocks.bjxihi.com/posts/2026-11-01-review.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-02-premarket.html</loc><lastmod>2026-11-02</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-03-postmarket.html</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-11-03-premarket.html</loc><lastmod>2026-11-03</lastmod></url>
@@ -158,6 +158,7 @@
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-02-premarket.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-03-postmarket.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/posts/2026-12-03-premarket.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://stocks.bjxihi.com/posts/2026-12-04-premarket.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/calendar.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/stock.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/preview.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -165,12 +166,11 @@
   <url><loc>https://stocks.bjxihi.com/glossary.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/etf.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/about.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://stocks.bjxihi.com/week/2026-51.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://stocks.bjxihi.com/week/2026-51.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/week/2026-50.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/week/2026-49.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/week/2026-48.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/week/2026-47.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/week/2026-46.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://stocks.bjxihi.com/week/2026-45.html</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://stocks.bjxihi.com/week/2026-44.html</loc><lastmod>2026-11-01</lastmod></url>
 </urlset>
