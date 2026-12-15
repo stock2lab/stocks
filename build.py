@@ -101,6 +101,9 @@ def head(title, desc, url, extra=""):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="美股早晚盘">
+<meta property="og:image" content="https://stocks.bjxihi.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <link rel="alternate" type="application/rss+xml" title="美股早晚盘 RSS" href="/feed.xml">
 {extra}{ga_snippet()}"""
@@ -114,6 +117,8 @@ def json_ld_article(col, p, url):
         "headline": p["title"],
         "description": desc_of(p),
         "datePublished": bj_dt.isoformat(),
+        "dateModified": bj_dt.isoformat(),
+        "image": SITE + "/og.png",
         "inLanguage": "zh-CN",
         "author": {"@type": "Organization", "name": "美股早晚盘"},
         "publisher": {"@type": "Organization", "name": "美股早晚盘"},
@@ -138,7 +143,7 @@ def header(h1=True):
 def footer():
     return """<footer class="site">
 <p>内容仅供参考，不构成投资建议。数据来自公开市场信息，正式决策请以券商行情为准。</p>
-<p style="margin-top:8px"><a href="/feed.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
+<p style="margin-top:8px"><a href="/about.html">关于本站</a> · <a href="/feed.xml">RSS 订阅</a> · <a href="/sitemap.xml">网站地图</a></p>
 </footer>"""
 
 
@@ -179,8 +184,15 @@ def longform_body_html(p):
 
 
 def desc_of(p):
-    text = p["body"][0] if p["body"] else p["title"]
-    return text[:90]
+    # 跳过章节标题行，拼前几段凑够约 110 字作 meta description
+    text = ""
+    for x in p["body"]:
+        if x.startswith("## "):
+            continue
+        text += x
+        if len(text) >= 110:
+            break
+    return (text or p["title"])[:110]
 
 
 # ---- per-post pages ----
@@ -196,6 +208,18 @@ for col in ("premarket", "postmarket", "review", "stock", "preview") + LONGFORM_
         else:
             lis = "\n".join(f"<li>{html.escape(x)}</li>" for x in p["body"])
             body_inner = f"<ul style=\"margin-top:12px\">{lis}</ul>"
+        related = [q for q in posts.get(col, []) if q is not p][:4]
+        rel_lis = "\n".join(
+            f'<li><a href="/posts/{slug(col, q)}">{html.escape(q["title"])}</a></li>'
+            for q in related)
+        related_html = f"""
+<aside style="margin-top:24px">
+<h2 style="font-size:18px">相关阅读</h2>
+<ul>
+{rel_lis}
+<li><a href="/encyclopedia.html">美股百科</a> · <a href="/glossary.html">术语词典</a> · <a href="/etf.html">ETF 指南</a> · <a href="/stock.html">每周一股</a></li>
+</ul>
+</aside>""" if related else ""
         body_html = f"""<main>
 <nav style="margin-bottom:16px;font-size:14px"><a href="/">← 返回首页</a> · {COL_ICONS[col]} {COL_NAMES[col]}</nav>
 <article class="card">
@@ -203,7 +227,7 @@ for col in ("premarket", "postmarket", "review", "stock", "preview") + LONGFORM_
 {pubtime_html(col, p)}
 <h1 class="post-title">{html.escape(p['title'])}</h1>
 {body_inner}
-</article>
+</article>{related_html}
 </main>"""
         (post_dir / s).write_text(
             shell(f"{p['title']} · 美股早晚盘", desc_of(p), url, body_html,
@@ -241,13 +265,18 @@ def week_key_for(col, date_str):
 # weeks: (iso_year, iso_week) -> {"review": [(col,p)], "stock": [...],
 #          "preview": [...], "days": {date: {"premarket": [...], "postmarket": [...]}}}
 def card(col, p):
+    # 卡片只放摘要（前两条、每条截断），全文在文章页——
+    # 否则首页/周刊/归档页与文章页全文重复，Google 会把文章页判重复不收录。
     s = slug(col, p)
-    lis = "\n".join(f"<li>{html.escape(x)}</li>" for x in p["body"])
+    lis = "\n".join(
+        f"<li>{html.escape(x[:160] + ('…' if len(x) > 160 else ''))}</li>"
+        for x in p["body"][:2])
     return f"""<article class="card">
 <div class="date">{html.escape(p['date'])}</div>
 {pubtime_html(col, p)}
 <h3><a href="/posts/{s}" style="color:inherit;text-decoration:none">{html.escape(p['title'])}</a></h3>
 <ul>{lis}</ul>
+<p style="margin-top:8px"><a href="/posts/{s}">阅读全文 →</a></p>
 </article>"""
 
 
@@ -414,6 +443,26 @@ longform_archive_page("etf", "🧺", "ETF 指南",
                       "etf.html",
                       "ETF 是'一篮子股票'：这栏讲宽基、行业与红利 ETF 怎么选、怎么比。")
 
+# ---- about.html（关于本站：方法与免责，E-E-A-T） ----
+about_body = """<main>
+<h1 class="page-title">关于美股早晚盘</h1>
+<article class="card">
+<p>美股早晚盘是一个中文美股资讯站，每个美股交易日更新两条：北京时间晚间发布盘前新闻（股指期货、盘前异动、重要数据与事件），次日清晨发布盘后复盘（指数与板块涨跌、重大新闻个股点评）。另有每周复盘、每周前瞻、每周一股，以及常年有效的美股百科、术语词典与 ETF 指南。</p>
+<h3>我们怎么做内容</h3>
+<p>每条资讯只用公开市场信息：指数与期货行情、公司公告与财报、经济数据发布。数字均标注来源口径，预期值与前值分开写，不把传闻写成事实。个股点评附价格行为视角的简短解读（趋势状态、关键价位），每周一股给出明确的触发价与止损价，事后可在归档中核对。</p>
+<h3>发布时间</h3>
+<p>站内每篇文章标注美东发布时间。早盘对应美股开盘前，晚盘对应美股收盘后。</p>
+<h3>免责声明</h3>
+<p>本站内容仅供信息参考，不构成投资建议，也不构成任何证券的买卖要约。市场有风险，正式决策请以券商行情与公司正式披露为准，并结合自身风险承受能力独立判断。</p>
+</article>
+</main>"""
+(ROOT / "about.html").write_text(
+    shell("关于本站 · 美股早晚盘",
+          "美股早晚盘介绍：中文美股盘前新闻与盘后复盘的内容方法、发布时间与免责声明。",
+          SITE + "/about.html", about_body, site_h1=False),
+    encoding="utf-8",
+)
+
 # ---- sitemap.xml ----
 # 注意：posts.json 每栏目只保留最近窗口（早晚盘各 7 条），老文章会
 # 掉出 posts.json，但它们的页面仍在 posts/ 磁盘上，并被日历/周刊页
@@ -432,7 +481,7 @@ for f in sorted(post_dir.glob("*.html")):
         urls.append((url, f.name[:10]))  # 文件名形如 YYYY-MM-DD-<栏目>.html
         seen.add(url)
 for page in ("calendar.html", "stock.html", "preview.html", "encyclopedia.html",
-             "glossary.html", "etf.html"):
+             "glossary.html", "etf.html", "about.html"):
     urls.append((SITE + "/" + page,
                  max((p["date"] for _, p, _, _ in all_posts),
                      default="2026-09-29")))
